@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block body %}
+
+    <h1>Todo Detail </h1>
+
+
+    <p>Title : {{ todo.title }}</p>
+    <p>Description : {{ todo.description }}</p>
+
+    <p>Completed</p>
+    <p>{% if todo.completed %}</p>
+    <span>Yes</span>
+    {% else %}
+    <span>No</span>
+    {% endif %}
+
+    <p>Created at : {{ todo.create_at }}</p>
+    <p>Updated at : {{ todo.updated_at }}</p>
+
+{% endblock %}

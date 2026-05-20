@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block body %}
+
+
+    <a href="/myapp/create/">Go to CreatePage</a>
+
+    <h1>Todo List</h1>
+
+    {% for i in todo %}
+    <P>Title : {{ i.title }}</P>
+    <P>Description : {{ i.description}}</P>
+    <input type="checkbox" {% if i.completed %} checked {% endif %}>
+    <P>{{ i.create_at }}</P>
+    <P>{{ i.update_at }}</P>
+
+    <a href="{% url 'TodoDetail'  i.id %}">Detail</a>
+    <a href="{% url 'TodoUpdate'   i.id %}">Update</a>
+
+
+    <form action="{% url 'TodoDelete' i.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit" onclick="return confirm('Are you confirm to delete?')">Delete</button>
+    </form>
+
+
+
+    {% endfor %}
+
+
+{% endblock %}
